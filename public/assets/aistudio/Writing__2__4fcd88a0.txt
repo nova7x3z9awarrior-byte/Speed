@@ -1,0 +1,1375 @@
+MASTER DEVELOPMENT PROMPT — MUSIC SPEED CHANGER
+
+Build a Complete Professional Android Music Speed Changer Application
+
+Act as a senior Android engineer, professional audio DSP engineer, C++ developer, AI/ML engineer, and premium mobile UI/UX designer.
+
+Your task is to design and develop a complete, production-quality Android application inspired by the functionality of Music Speed Changer by Single Minded Productions.
+
+Reference application:
+https://play.google.com/store/apps/details?id=com.smp.musicspeed
+
+The objective is to build an original application with comparable core features, advanced audio-processing capabilities, extensive customization, and a modern premium interface.
+
+Do not simply create a visual prototype. Build a functional Android application with a real audio engine, real audio processing, functional controls, persistent settings, and working export functionality.
+
+Do not copy proprietary source code, branding, logos, or copyrighted assets. Create an original implementation.
+
+---
+
+1. PROJECT CONFIGURATION
+
+Application name: Music Speed Changer
+
+Suggested package name: com.suii.musicspeed
+
+Platform: Android
+
+Minimum Android version: Android 8.0 (API 26)
+
+Programming languages:
+
+- Kotlin for Android application development.
+- C++17 for performance-critical audio processing.
+- JNI for Kotlin-to-C++ communication.
+
+UI framework:
+
+- Jetpack Compose.
+- Material 3.
+- Custom Compose components.
+
+Architecture:
+
+- Clean Architecture.
+- MVVM.
+- Repository pattern.
+- Modular project structure.
+
+Audio technologies:
+
+- Google Oboe for low-latency audio.
+- Native C++ DSP processing.
+- SoundTouch or another suitable time-stretching engine.
+- FFmpeg for supported audio decoding and encoding.
+- Android MediaSession for playback integration.
+
+AI:
+
+- ONNX Runtime Mobile.
+- XNNPACK.
+- NNAPI where supported.
+- Offline AI stem separation.
+
+Database:
+
+- Room / SQLite.
+- DataStore for preferences.
+
+Build:
+
+- Gradle.
+- Android NDK.
+- CMake.
+- GitHub Actions compatibility.
+
+Supported ABIs:
+
+- arm64-v8a.
+- armeabi-v7a.
+
+Use current stable, mutually compatible dependencies. Pin dependency versions and avoid deprecated APIs.
+
+---
+
+2. MAIN APPLICATION OBJECTIVE
+
+Build a complete music speed and pitch editor that allows users to:
+
+1. Play local audio files.
+2. Increase or decrease playback speed.
+3. Change pitch independently of speed.
+4. Change speed and pitch together.
+5. Adjust audio using sliders.
+6. Adjust audio using Plus and Minus buttons.
+7. Enter exact numerical values manually.
+8. Edit audio using a waveform.
+9. Create A-B loops.
+10. Add and manage markers.
+11. Apply equalizer settings.
+12. Apply professional audio effects.
+13. Detect BPM and musical key.
+14. Reverse audio playback.
+15. Separate instruments using offline AI.
+16. Control individual instrument volumes.
+17. Record audio.
+18. Export modified audio files.
+19. Customize the editor layout.
+20. Customize slider behavior and playback settings.
+
+All essential functions must work offline.
+
+Do not use internet-based audio processing or cloud-based AI inference.
+
+---
+
+3. DESIGN AND USER EXPERIENCE
+
+Create a modern, premium, professional music application.
+
+Design principles:
+
+- Modern dark theme by default.
+- Optional light theme.
+- Consistent accent color.
+- Clean typography.
+- Well-organized controls.
+- Smooth but lightweight animations.
+- Proper spacing.
+- Rounded cards and buttons.
+- Clear visual hierarchy.
+- Responsive layouts for different screen sizes.
+
+Avoid:
+
+- Excessive gradients.
+- Glassmorphism.
+- Unnecessary decorative elements.
+- Overly large buttons.
+- Cluttered screens.
+- Excessive animations.
+- Heavy UI components.
+
+The application should look like a professionally developed audio editing product.
+
+Use a consistent design system throughout the library, player, editor, AI studio, equalizer, export and settings screens.
+
+Allow the user to customize:
+
+- Dark/light theme.
+- Accent color.
+- Slider appearance.
+- Editor layout.
+- Visible editor components.
+- Control precision.
+- Default playback settings.
+
+---
+
+4. MUSIC LIBRARY
+
+Create a complete local music library.
+
+Features:
+
+- Scan local music files.
+- Browse internal storage.
+- Browse selected folders.
+- Import audio through Android Storage Access Framework.
+- Search tracks.
+- Sort alphabetically.
+- Sort by artist.
+- Sort by album.
+- Sort by duration.
+- Sort by recently added.
+- Recently played.
+- Favorites.
+- Playlists.
+- Track queue.
+- Shuffle.
+- Repeat one.
+- Repeat all.
+- Play next.
+- Add to queue.
+- Remove from queue.
+
+Display:
+
+- Track title.
+- Artist.
+- Album artwork.
+- Duration.
+- File format.
+- File size.
+
+Implement incremental scanning instead of repeatedly scanning all files.
+
+Persist library information locally.
+
+Do not automatically rescan the entire library on every application launch.
+
+---
+
+5. MAIN AUDIO PLAYER
+
+Create a professional audio player.
+
+Include:
+
+- Album artwork.
+- Track title.
+- Artist name.
+- Playback progress.
+- Elapsed time.
+- Remaining time.
+- Play/pause.
+- Previous track.
+- Next track.
+- Shuffle.
+- Repeat modes.
+- Playback queue.
+- Seek controls.
+- Adjustable seek jump duration.
+- Playback speed shortcut.
+- Pitch shortcut.
+- Equalizer shortcut.
+- Editor shortcut.
+
+Support:
+
+- Background playback.
+- Lock-screen controls.
+- Notification controls.
+- Headphones.
+- Bluetooth.
+- Audio focus.
+- Incoming calls and playback interruptions.
+
+Use a foreground playback service and MediaSession.
+
+The audio must continue playing reliably when the screen is locked.
+
+---
+
+6. SPEED AND TEMPO CONTROL
+
+This is one of the most important modules.
+
+Implement independent tempo adjustment.
+
+Default speed: 100%.
+
+Supported range:
+15% to 500%.
+
+The user must be able to change tempo without changing the original musical pitch.
+
+Provide:
+
+- Interactive slider.
+- Minus button on the left.
+- Plus button on the right.
+- Exact numerical value display.
+- Manual numerical input.
+- Reset button.
+- Preset values.
+- Configurable adjustment increments.
+
+Suggested presets:
+
+15%, 25%, 50%, 75%, 90%, 100%, 110%, 125%, 150%, 200%, 300%, 500%.
+
+Slider behavior — mandatory
+
+The slider must support:
+
+1. Dragging left and right.
+2. Immediate numerical value updates.
+3. Immediate audio parameter updates.
+4. Minus button adjustment.
+5. Plus button adjustment.
+6. Manual value entry.
+7. Reset to 100%.
+8. Configurable step size.
+9. Smooth transitions.
+10. Correct handling of minimum and maximum limits.
+
+Place the Minus button before the slider and the Plus button after it.
+
+The numerical value should be clearly visible.
+
+Example:
+
+[ − ]  [=========●======= ]  [ + ]
+
+                125%
+
+Allow the user to configure adjustment increments.
+
+Suggested default:
+
+- Slider: continuous adjustment.
+- Minus/Plus: 1% per tap.
+- Optional coarse adjustment: 5% or 10%.
+- Press-and-hold: repeat adjustments at a controlled interval.
+
+Provide a settings option to change the default button increment.
+
+Do not force users to drag the slider for small changes.
+
+---
+
+7. PITCH CONTROL
+
+Implement independent pitch shifting.
+
+Supported range:
+-24 to +24 semitones.
+
+Support fractional semitones.
+
+Default: 0 semitones.
+
+The pitch control must have:
+
+- Minus button.
+- Plus button.
+- Interactive slider.
+- Exact value display.
+- Manual numerical input.
+- Reset button.
+- Semitone snapping option.
+- Fine adjustment.
+- Coarse adjustment.
+- Customizable increment.
+
+Suggested adjustment modes:
+
+Fine:
+0.1 semitone.
+
+Normal:
+0.5 semitone.
+
+Coarse:
+1 semitone.
+
+Display values such as:
+
+- -2.0 semitones
+- -0.5 semitones
+- 0.0 semitones
+- +0.5 semitones
+- +2.0 semitones
+
+Add an option called Snap to Semitones.
+
+When enabled, the slider should snap to musical semitone positions.
+
+When disabled, allow fractional adjustments.
+
+The Minus and Plus buttons must respect the currently selected adjustment precision.
+
+Reset must restore 0 semitones.
+
+Implement proper pitch shifting without unintentionally changing playback duration.
+
+---
+
+8. RATE MODE — LINK TEMPO AND PITCH
+
+Provide a setting called:
+
+Join Tempo and Pitch.
+
+When enabled:
+
+- Hide the independent Tempo and Pitch sliders.
+- Display one Rate slider.
+- Increasing rate increases playback speed and pitch together.
+- Decreasing rate decreases playback speed and pitch together.
+- The behavior should resemble changing the speed of a vinyl record.
+
+Include:
+
+- Minus button.
+- Plus button.
+- Slider.
+- Numerical rate display.
+- Manual adjustment.
+- Reset.
+- Customizable increments.
+
+When disabled:
+
+- Restore independent Tempo and Pitch controls.
+- Preserve their previous values where appropriate.
+
+Do not confuse this mode with independent time stretching.
+
+---
+
+9. FORMANT CONTROL
+
+Implement formant correction to maintain more natural vocal characteristics during pitch shifting.
+
+Include:
+
+- Automatic formant correction.
+- Manual formant adjustment.
+- Formant enable/disable.
+- Formant slider.
+- Minus and Plus buttons.
+- Numerical display.
+- Reset.
+
+Formant processing must be implemented in the audio engine.
+
+Do not create a fake formant control.
+
+If a selected DSP algorithm cannot support quality formant processing, integrate a suitable dedicated DSP implementation.
+
+---
+
+10. AUDIO WAVEFORM EDITOR
+
+Create a professional waveform editor.
+
+Features:
+
+- Audio waveform visualization.
+- Horizontal timeline.
+- Current playback position.
+- Seek by tapping.
+- Seek by dragging.
+- Zoom in.
+- Zoom out.
+- Fit waveform to screen.
+- Scroll waveform.
+- Selection start.
+- Selection end.
+- A/B loop visualization.
+- Marker visualization.
+
+Generate waveform peaks using background processing and store them locally.
+
+Do not decode the entire audio file every time the user scrolls the waveform.
+
+Support smooth waveform interaction on low- and mid-range Android devices.
+
+---
+
+11. A-B LOOPING
+
+Implement professional A-B looping.
+
+Features:
+
+- Set A point.
+- Set B point.
+- Enable loop.
+- Disable loop.
+- Reset loop.
+- Move A point.
+- Move B point.
+- Manually edit loop timestamps.
+- Drag loop markers.
+- Save loop positions.
+- Create loops from existing markers.
+
+When looping is enabled, playback must return to A immediately after reaching B.
+
+Support seamless looping with minimal audible clicks.
+
+Provide:
+
+- Previous measure.
+- Next measure.
+- Previous beat.
+- Next beat.
+- Adjustable loop movement.
+
+Allow the user to select whether loop points snap to detected beats.
+
+---
+
+12. MARKERS AND BOOKMARKS
+
+Create a complete marker management system.
+
+Features:
+
+- Add marker at current playback position.
+- Name marker.
+- Edit marker name.
+- Change marker timestamp.
+- Delete marker.
+- Navigate to previous marker.
+- Navigate to next marker.
+- Display all markers.
+- Create A-B loop using two markers.
+
+Persist markers between application sessions.
+
+Markers must be linked to their original audio tracks.
+
+---
+
+13. BPM AND MUSICAL KEY DETECTION
+
+Implement on-device audio analysis.
+
+BPM:
+
+- Automatic detection.
+- Manual BPM correction.
+- Display original BPM.
+- Display adjusted BPM.
+- Beat grid.
+- Beat snapping.
+- Manual beat correction.
+
+Musical key:
+
+- Detect musical key.
+- Display original key.
+- Display adjusted key.
+- Update the displayed key according to pitch adjustments.
+
+Also provide A4 tuning frequency detection where practical.
+
+Do not show invented BPM or musical key values.
+
+Show an analysis state when detection is in progress.
+
+If analysis confidence is low, display an appropriate uncertainty indicator.
+
+---
+
+14. METRONOME
+
+Implement an integrated metronome.
+
+Features:
+
+- Adjustable BPM.
+- Adjustable volume.
+- Different click sounds.
+- Time signature.
+- Count-in.
+- Start/stop.
+- Synchronize with track BPM.
+- Beat indicator.
+- Optional metronome during looping.
+
+The metronome should use the audio engine rather than UI timers.
+
+---
+
+15. EQUALIZER
+
+Implement an 8-band graphic equalizer.
+
+Include:
+
+- Eight independently adjustable frequency bands.
+- Preamp.
+- Left/right balance.
+- Enable/disable switch.
+- Reset.
+- Expand/collapse.
+- Save preset.
+- Load preset.
+- Rename preset.
+- Delete preset.
+
+Every adjustable slider must have:
+
+- Minus button.
+- Slider.
+- Plus button.
+- Numerical value.
+- Configurable increment.
+- Reset option.
+
+Use suitable DSP biquad filters.
+
+Prevent clipping when applying large EQ boosts.
+
+---
+
+16. AUDIO EFFECTS STUDIO
+
+Implement the following effects:
+
+1. Reverb.
+2. Echo.
+3. Flanger.
+4. Compressor.
+5. Limiter.
+6. Vocal Reducer.
+7. Mono Output.
+8. Stereo Invert.
+9. Stereo Balance.
+10. Preamp.
+
+Each effect should have:
+
+- Enable/disable toggle.
+- Adjustable parameters.
+- Slider controls.
+- Minus and Plus buttons.
+- Exact numerical input where practical.
+- Reset.
+- Saveable presets.
+
+For Echo and Flanger, provide BPM synchronization.
+
+When Sync is enabled, automatically calculate the appropriate delay timing from the current track BPM.
+
+The effects must actually process the audio.
+
+Do not create decorative or nonfunctional effect panels.
+
+---
+
+17. VOCAL REDUCTION
+
+Implement a traditional vocal reduction feature.
+
+Provide:
+
+- Vocal reduction strength.
+- Stereo channel processing.
+- Adjustable effect level.
+- Enable/disable.
+- Reset.
+
+Also provide AI vocal isolation as a separate feature.
+
+Do not confuse basic center-channel vocal reduction with AI source separation.
+
+---
+
+18. AI TRACK SPLITTER — OFFLINE
+
+Implement an AI-powered music separation system.
+
+This is a mandatory part of the full application.
+
+Use ONNX Runtime Mobile with a suitable four-stem separation model.
+
+Target outputs:
+
+1. Vocals.
+2. Drums.
+3. Bass.
+4. Other instruments.
+
+Evaluate Demucs and BS-RoFormer model families.
+
+Choose a model based on actual Android performance, separation quality, licensing and memory requirements.
+
+Requirements:
+
+- On-device inference.
+- No cloud processing.
+- Model installation independent of the base APK.
+- CPU fallback.
+- Optional supported hardware acceleration.
+- Chunk-based inference.
+- Overlap/crossfade.
+- Progress reporting.
+- Cancel processing.
+- Safe temporary storage.
+- Export individual stems.
+- Preserve timing and synchronization.
+
+AI track isolation interface
+
+Display four separate stem cards:
+
+VOCALS
+DRUMS
+BASS
+OTHER
+
+Each stem must provide:
+
+- Volume slider.
+- Minus button.
+- Plus button.
+- Mute.
+- Solo.
+- Reset volume.
+- Enable/disable.
+
+When the user taps Solo on a stem, temporarily mute the other stems.
+
+When the user taps Mute, silence only that stem.
+
+Allow the user to combine multiple stems.
+
+Also support optional six-stem models when a compatible model is installed:
+
+- Vocals.
+- Drums.
+- Bass.
+- Piano.
+- Guitar.
+- Other.
+
+Six-stem processing must be optional, not a requirement for every device.
+
+Do not promise AI separation on unsupported devices.
+
+Use 64-bit Android and device-memory checks.
+
+For lower-memory devices, display a clear compatibility message and offer a lighter processing configuration.
+
+---
+
+19. REVERSE AUDIO
+
+Implement real reverse playback.
+
+Requirements:
+
+- Reverse toggle.
+- Normal playback toggle.
+- Reverse seek.
+- Reverse loop.
+- Reverse selected audio.
+- Export reversed audio.
+
+Handle audio buffering efficiently.
+
+---
+
+20. AUDIO RECORDING
+
+Implement built-in audio recording.
+
+Features:
+
+- Start recording.
+- Pause.
+- Resume.
+- Stop.
+- Recording timer.
+- Save recording.
+- Rename recording.
+- Choose output format.
+- Playback recorded audio.
+
+Request microphone permission only when the user uses recording.
+
+---
+
+21. AUDIO EXPORT
+
+Implement a complete export system.
+
+Supported formats:
+
+- WAV.
+- MP3.
+- FLAC.
+- AAC.
+- OGG where supported.
+
+Quality settings:
+
+- MP3 bitrate.
+- WAV bit depth.
+- FLAC compression.
+- AAC bitrate.
+
+Export options:
+
+- Export full track.
+- Export only selected loop.
+- Export selected waveform region.
+- Export with speed changes.
+- Export with pitch changes.
+- Export with EQ.
+- Export with effects.
+- Export reversed audio.
+- Export separated stems.
+
+The original file must never be modified.
+
+Create a new output file.
+
+Show:
+
+- Export progress.
+- Cancellation.
+- Output filename.
+- Format.
+- Destination.
+- Success/failure state.
+
+Preserve audio quality and metadata where supported.
+
+---
+
+22. EDITOR CUSTOMIZATION — VERY IMPORTANT
+
+Create a fully customizable editor.
+
+Provide built-in editor layouts:
+
+1. Pitch and Tempo.
+2. Key and BPM.
+3. Track Isolation.
+4. Markers.
+5. Equalizer.
+6. Effects.
+7. Artwork.
+8. Custom.
+
+The user must be able to choose which components appear in the editor.
+
+Custom component selection
+
+Provide individual visibility switches for:
+
+- Artwork.
+- Tempo / Rate.
+- BPM.
+- Pitch / Formant.
+- Musical Key.
+- Track Isolation.
+- A-B Loop.
+- Markers.
+- Preamp.
+- Balance.
+- Equalizer.
+- Compressor.
+- Limiter.
+- Vocal Reducer.
+- Flanger.
+- Echo.
+- Reverb.
+- Mono.
+- Invert Stereo.
+- Metronome.
+
+Allow the user to:
+
+- Enable a component.
+- Disable a component.
+- Restore default layout.
+- Save custom configuration.
+- Change the active layout.
+
+Do not force every component to appear simultaneously.
+
+The editor must remain clean even when many components are available.
+
+Provide collapsible sections for advanced controls.
+
+Persist customization settings.
+
+---
+
+23. PRESET SYSTEM
+
+Implement presets for:
+
+- Slow Music.
+- Nightcore.
+- Fast Playback.
+- Slowed + Reverb.
+- Vocal Practice.
+- Instrument Practice.
+- Bass Practice.
+- Karaoke.
+- Podcast.
+- Audiobook.
+
+Allow custom presets.
+
+A preset should store relevant values:
+
+- Tempo.
+- Pitch.
+- Formant.
+- Equalizer.
+- Effects.
+- Balance.
+- Playback mode.
+
+Provide:
+
+- Save.
+- Load.
+- Rename.
+- Duplicate.
+- Delete.
+- Reset.
+
+---
+
+24. PLAYER SETTINGS AND CUSTOMIZATION
+
+Provide a complete settings screen.
+
+Playback settings
+
+- Default playback speed.
+- Default pitch.
+- Playback quality.
+- Default volume.
+- Default play mode.
+- Seek jump length.
+- Remember last playback position.
+- Remember per-track adjustments.
+- Automatic next track.
+
+Slider settings
+
+- Default tempo increment.
+- Default pitch increment.
+- Slider sensitivity.
+- Semitone snapping.
+- Press-and-hold repeat.
+- Fine adjustment mode.
+- Coarse adjustment mode.
+- Numerical precision.
+- Reset behavior.
+
+UI settings
+
+- Dark mode.
+- Light mode.
+- System theme.
+- Accent color.
+- Compact layout.
+- Standard layout.
+- Large controls.
+- Waveform height.
+- Show/hide album artwork.
+- Editor component selection.
+
+Audio settings
+
+- Audio output configuration.
+- Sample rate where supported.
+- Buffer configuration.
+- Audio quality.
+- Stereo/mono.
+- Audio effects defaults.
+
+Storage settings
+
+- Import folders.
+- Export folder.
+- Cache management.
+- Temporary file cleanup.
+- AI model management.
+
+---
+
+25. BACKGROUND PLAYBACK AND ANDROID INTEGRATION
+
+Implement:
+
+- Foreground playback service.
+- MediaSession.
+- Notification controls.
+- Lock-screen metadata.
+- Audio focus handling.
+- Headphone button support.
+- Bluetooth support.
+- Playback interruption handling.
+- Playback recovery.
+
+Do not stop playback unnecessarily when the user navigates between screens.
+
+Do not run heavy audio processing on the main thread.
+
+---
+
+26. DATABASE
+
+Use Room / SQLite.
+
+Create entities for:
+
+- Tracks.
+- Albums.
+- Artists.
+- Playlists.
+- Playlist tracks.
+- Favorites.
+- Playback history.
+- Playback queue.
+- Audio presets.
+- Track-specific settings.
+- Markers.
+- Loop points.
+- Waveform cache metadata.
+- Export history.
+- AI jobs.
+- AI model registry.
+- App settings.
+
+Persist all important user configurations.
+
+Avoid losing user data after application restart.
+
+---
+
+27. PERFORMANCE REQUIREMENTS
+
+Optimize the application for Android devices with limited resources.
+
+Target device:
+Infinix Hot 50i, 6 GB RAM.
+
+Requirements:
+
+- Efficient memory management.
+- Native audio processing.
+- No blocking real-time callbacks.
+- No unnecessary allocations in audio callbacks.
+- Smooth playback.
+- Efficient seeking.
+- Incremental music scanning.
+- Cached waveform peaks.
+- Lightweight Compose UI.
+- Efficient database queries.
+- Background export.
+- Chunk-based AI inference.
+- Configurable AI processing quality.
+
+AI processing must not interfere with ordinary playback.
+
+On lower-end devices, use reduced-memory processing settings.
+
+Do not introduce unnecessary libraries or oversized dependencies.
+
+---
+
+28. PROJECT STRUCTURE
+
+Use a modular architecture similar to:
+
+MusicSpeedChanger/
+│
+├── app/
+│   └── src/main/
+│       ├── java/com/suii/musicspeed/
+│       │   ├── core/
+│       │   ├── data/
+│       │   ├── domain/
+│       │   ├── playback/
+│       │   ├── service/
+│       │   ├── feature/
+│       │   │   ├── home/
+│       │   │   ├── library/
+│       │   │   ├── player/
+│       │   │   ├── speedpitch/
+│       │   │   ├── editor/
+│       │   │   ├── waveform/
+│       │   │   ├── equalizer/
+│       │   │   ├── effects/
+│       │   │   ├── aistudio/
+│       │   │   ├── export/
+│       │   │   └── settings/
+│       │   └── MainActivity.kt
+│       │
+│       └── cpp/
+│           ├── audio/
+│           ├── dsp/
+│           ├── codecs/
+│           ├── ai/
+│           ├── jni/
+│           └── CMakeLists.txt
+│
+├── models/
+├── docs/
+├── gradle/
+├── .github/workflows/
+├── build.gradle.kts
+├── settings.gradle.kts
+└── README.md
+
+Adapt the exact directory structure when necessary, but keep the modules logically separated.
+
+---
+
+29. BUILD SYSTEM
+
+Configure a complete Android Gradle project.
+
+Requirements:
+
+- Compatible JDK.
+- Compatible Android Gradle Plugin.
+- Gradle wrapper.
+- Android SDK configuration.
+- NDK.
+- CMake.
+- Native library compilation.
+- ABI configuration.
+- Debug build.
+- Release build.
+
+Create GitHub Actions workflows.
+
+Required workflows:
+
+1. Android debug APK.
+2. Android release APK.
+3. Kotlin tests.
+4. Native C++ tests.
+
+The repository must compile using GitHub Actions.
+
+Do not assume that a Gradle wrapper exists unless you create it.
+
+Do not leave broken workflow YAML files.
+
+---
+
+30. TESTING AND QUALITY CONTROL
+
+Test all major features.
+
+Audio tests:
+
+- 15% speed.
+- 25% speed.
+- 50% speed.
+- 75% speed.
+- 100% speed.
+- 125% speed.
+- 150% speed.
+- 200% speed.
+- 300% speed.
+- 500% speed.
+
+Pitch tests:
+
+- -24 semitones.
+- -12 semitones.
+- -1 semitone.
+- 0 semitones.
+- +1 semitone.
+- +12 semitones.
+- +24 semitones.
+
+Also test:
+
+- Fractional pitch.
+- Rate mode.
+- Formant correction.
+- A-B looping.
+- Markers.
+- Reverse.
+- EQ.
+- Effects.
+- Audio export.
+- AI separation.
+- Background playback.
+- Bluetooth.
+- Screen locking.
+- Application restart.
+- Storage permissions.
+
+Test on Android 8 through current Android versions.
+
+Test both ARM64 and ARM32 where supported.
+
+Do not mark a feature complete until it has been functionally tested.
+
+---
+
+31. DEVELOPMENT INSTRUCTIONS FOR GOOGLE AI STUDIO
+
+Follow these instructions carefully.
+
+Do not attempt to generate a giant collection of disconnected source files without a coherent project.
+
+Work systematically.
+
+STEP 1:
+Analyze this specification and prepare the architecture.
+
+STEP 2:
+Create the complete project structure.
+
+STEP 3:
+Set up Gradle, Android SDK configuration, NDK and CMake.
+
+STEP 4:
+Build the design system and all primary screens.
+
+STEP 5:
+Implement the music library and database.
+
+STEP 6:
+Implement actual playback and the background service.
+
+STEP 7:
+Implement the native audio engine.
+
+STEP 8:
+Implement tempo, pitch and rate controls.
+
+STEP 9:
+Implement the waveform editor, looping and markers.
+
+STEP 10:
+Implement equalizer and effects.
+
+STEP 11:
+Implement AI model management and offline track separation.
+
+STEP 12:
+Implement export and recording.
+
+STEP 13:
+Implement editor customization and settings.
+
+STEP 14:
+Run compilation and tests.
+
+STEP 15:
+Fix every identified compilation error, missing dependency, broken reference and runtime issue.
+
+Do not silently omit difficult features.
+
+If a feature requires a model, library, or additional native component, identify it and implement its integration point correctly.
+
+Do not use fake audio processing.
+
+Do not use hardcoded playback progress.
+
+Do not create sliders that only change displayed numbers without affecting the audio engine.
+
+Do not create buttons that do nothing.
+
+Do not show fake AI separation results.
+
+Do not create placeholder screens and call the project complete.
+
+Every interactive control must perform its intended action.
+
+---
+
+32. STRICT SLIDER AND CONTROL REQUIREMENTS
+
+This requirement is especially important.
+
+Every numeric adjustment control throughout the application should support the following where applicable:
+
+- Interactive slider.
+- Minus button.
+- Plus button.
+- Current numeric value.
+- Manual numerical entry.
+- Reset.
+- Configurable adjustment increment.
+
+This applies to:
+
+- Tempo.
+- Pitch.
+- Rate.
+- Formant.
+- Equalizer bands.
+- Preamp.
+- Balance.
+- Reverb.
+- Echo.
+- Flanger.
+- Compressor.
+- Limiter.
+- Vocal reduction.
+- AI stem volume.
+- Metronome volume.
+- Recording/input level where adjustable.
+
+The slider must remain synchronized with Plus and Minus buttons.
+
+For example:
+
+If tempo is 100% and the user presses Plus, it should become 101% using the default 1% increment.
+
+If the user drags the slider to 125%, the displayed value must immediately become 125%.
+
+If the user manually enters 150%, the slider and audio engine must update to 150%.
+
+The same principle applies to all numeric controls.
+
+Implement a reusable, customizable slider component instead of independently coding inconsistent sliders throughout the application.
+
+Provide configurable step sizes and press-and-hold repeat behavior.
+
+Do not let Plus or Minus buttons exceed the configured minimum or maximum values.
+
+---
+
+33. FINAL ACCEPTANCE CRITERIA
+
+The project is complete only when:
+
+1. The Android application builds successfully.
+2. The APK installs on Android 8+.
+3. Local audio files can be imported and played.
+4. Background playback works.
+5. Tempo adjustment works.
+6. Independent pitch adjustment works.
+7. Rate mode works.
+8. All applicable sliders have synchronized Plus and Minus controls.
+9. Manual numerical entry works.
+10. Waveform editing works.
+11. A-B looping works.
+12. Markers persist.
+13. BPM and key analysis work.
+14. Equalizer processes audio.
+15. Audio effects process audio.
+16. Reverse playback works.
+17. Recording works.
+18. Export generates real audio files.
+19. AI separation produces real independent stems offline.
+20. Individual stem controls work.
+21. Custom editor layouts persist.
+22. Slider customization persists.
+23. The application works without an internet connection.
+24. No major crashes or audio interruptions remain.
+
+---
+
+34. FINAL DELIVERY
+
+Deliver:
+
+- Complete Android Studio project.
+- Complete Kotlin source code.
+- Complete C++ source code.
+- CMake configuration.
+- Gradle configuration.
+- Dependency version catalog.
+- Database implementation.
+- AI integration.
+- Model installation instructions.
+- License notices.
+- GitHub Actions workflows.
+- README.
+- Build instructions.
+- Debug APK.
+- Release APK when signing configuration is available.
+
+Provide a clear implementation report:
+
+- Features completed.
+- Features tested.
+- Features requiring external model weights.
+- Known limitations.
+- Build status.
+- APK location.
+
+Do not claim successful compilation without actually compiling.
+
+Do not claim successful testing without actually testing.
+
+FINAL PRIORITY:
+
+Audio quality, real functionality, customization, stability and performance are more important than visual decoration.
+
+Build this as a complete professional music speed changer, not merely a music player with a few sliders.

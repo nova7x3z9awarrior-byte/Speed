@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Music Speed</string>
+    <string name="app_full_title">Music Speed Changer</string>
+    <string name="notification_channel_playback">Audio Playback</string>
+    <string name="notification_channel_playback_desc">Controls for active audio playback</string>
+    <string name="notification_ready">Ready to play audio</string>
+    <string name="action_play">Play</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_previous">Previous</string>
+    <string name="action_next">Next</string>
+    <string name="action_stop">Stop</string>
+</resources>

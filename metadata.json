@@ -1,0 +1,6 @@
+{
+  "name": "Music Speed",
+  "description": "Offline professional audio speed, pitch, formant, 8-band EQ, effects, waveform editor, recorder, exporter, and AI stem separator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
