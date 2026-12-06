@@ -17,7 +17,12 @@ jobs:
           java-version: 17
       - uses: android-actions/setup-android@v4
         with:
-          packages: 'platform-tools, platforms;android-36, build-tools;36.0.0, ndk;27.2.12479018, cmake;3.22.1'
+          packages: |
+            platform-tools
+            platforms;android-36
+            build-tools;36.0.0
+            ndk;27.2.12479018
+            cmake;3.22.1
       - name: Run Kotlin Unit Tests
         run: ./gradlew :app:testDebugUnitTest --tests com.example.MusicSpeedUnitTest --tests com.example.ExampleUnitTest
 
@@ -44,7 +49,12 @@ jobs:
           java-version: 17
       - uses: android-actions/setup-android@v4
         with:
-          packages: 'platform-tools, platforms;android-36, build-tools;36.0.0, ndk;27.2.12479018, cmake;3.22.1'
+          packages: |
+            platform-tools
+            platforms;android-36
+            build-tools;36.0.0
+            ndk;27.2.12479018
+            cmake;3.22.1
       - name: Build Debug APK
         run: ./gradlew :app:assembleDebug
       - uses: actions/upload-artifact@v4
@@ -63,7 +73,12 @@ jobs:
           java-version: 17
       - uses: android-actions/setup-android@v4
         with:
-          packages: 'platform-tools, platforms;android-36, build-tools;36.0.0, ndk;27.2.12479018, cmake;3.22.1'
+          packages: |
+            platform-tools
+            platforms;android-36
+            build-tools;36.0.0
+            ndk;27.2.12479018
+            cmake;3.22.1
       - name: Build Release APK
         run: ./gradlew :app:assembleRelease
       - uses: actions/upload-artifact@v4
