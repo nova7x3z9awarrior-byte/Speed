@@ -19,6 +19,13 @@ jobs:
       - name: Install Android SDK packages
         run: |
           yes | sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
+      - name: Create CI-only signing keystores
+        run: |
+          keytool -genkeypair -v -keystore debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          keytool -genkeypair -v -keystore my-upload-key.jks -storepass ci-temporary-store-password -keypass ci-temporary-key-password -alias upload -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=CI Release,O=Temporary,C=US"
+          echo "KEYSTORE_PATH=$GITHUB_WORKSPACE/my-upload-key.jks" >> "$GITHUB_ENV"
+          echo "STORE_PASSWORD=ci-temporary-store-password" >> "$GITHUB_ENV"
+          echo "KEY_PASSWORD=ci-temporary-key-password" >> "$GITHUB_ENV"
       - name: Run Kotlin Unit Tests
         run: ./gradlew :app:testDebugUnitTest --tests com.example.MusicSpeedUnitTest --tests com.example.ExampleUnitTest
 
@@ -47,6 +54,13 @@ jobs:
       - name: Install Android SDK packages
         run: |
           yes | sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
+      - name: Create CI-only signing keystores
+        run: |
+          keytool -genkeypair -v -keystore debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          keytool -genkeypair -v -keystore my-upload-key.jks -storepass ci-temporary-store-password -keypass ci-temporary-key-password -alias upload -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=CI Release,O=Temporary,C=US"
+          echo "KEYSTORE_PATH=$GITHUB_WORKSPACE/my-upload-key.jks" >> "$GITHUB_ENV"
+          echo "STORE_PASSWORD=ci-temporary-store-password" >> "$GITHUB_ENV"
+          echo "KEY_PASSWORD=ci-temporary-key-password" >> "$GITHUB_ENV"
       - name: Build Debug APK
         run: ./gradlew :app:assembleDebug
       - uses: actions/upload-artifact@v4
@@ -67,6 +81,13 @@ jobs:
       - name: Install Android SDK packages
         run: |
           yes | sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
+      - name: Create CI-only signing keystores
+        run: |
+          keytool -genkeypair -v -keystore debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          keytool -genkeypair -v -keystore my-upload-key.jks -storepass ci-temporary-store-password -keypass ci-temporary-key-password -alias upload -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=CI Release,O=Temporary,C=US"
+          echo "KEYSTORE_PATH=$GITHUB_WORKSPACE/my-upload-key.jks" >> "$GITHUB_ENV"
+          echo "STORE_PASSWORD=ci-temporary-store-password" >> "$GITHUB_ENV"
+          echo "KEY_PASSWORD=ci-temporary-key-password" >> "$GITHUB_ENV"
       - name: Build Release APK
         run: ./gradlew :app:assembleRelease
       - uses: actions/upload-artifact@v4
